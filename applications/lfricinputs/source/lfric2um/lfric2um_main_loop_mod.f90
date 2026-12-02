@@ -166,28 +166,10 @@ do i_stash = 1, lfric2um_config%num_fields
   l_conv_p_exner = .false.
 
   !---------------------------------------------------------------------------
-  ! Skip first level for these stashcodes
-  !---------------------------------------------------------------------------
-  num_levels_lfric = num_levels
-  level_code = get_stashmaster_item(stashcode, levelt)
-  if ( stashcode >= 1000 .and. level_code == theta_levels ) then
-    num_levels_lfric = num_levels + 1
-  end if
-
-  !---------------------------------------------------------------------------
   ! Loop over number of levels in field
   !---------------------------------------------------------------------------
   do level = 1, n_um_levels
     global_field_array(:) = 0.0_real64
-
-    !---------------------------------------------------------------------------
-    ! Be careful with the fields where the number of levels in LFRic 
-    ! differ with respect to the number of levels in th UM
-    !---------------------------------------------------------------------------
-    level_lfric = level
-    if ( stashcode >= 1000 .and. level_code == theta_levels ) then
-      level_lfric = level + 1
-    end if
 
     !---------------------------------------------------------------------------
     ! Gather local lfric fields into global array on base rank
